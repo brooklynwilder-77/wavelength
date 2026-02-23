@@ -1,0 +1,265 @@
+/* 
+2/22/26
+wavelength - album recommendation software
+*/
+
+
+
+
+const subgenres = {
+    pop:        ["dance", "artpop", "synth", "hyperpop", "indie", "dream", "britpop","electropop"],
+    rock:       ["punk", "alt", "prog", "grunge", "pop", "shoegaze", "riotgrrrl", "glam", "emo", "uk","classic"],
+    rnb:        ["soul", "funk", "contemporary", "neosoul", "alt", "indie", "jazz"],
+    hiphop:     ["trap", "pop", "emo", "alt", "oldschool", "boombap", "grime", "latin", "gfunk"],
+    electronic: ["house","ambient", "electronica", "dubstep", "industrial", "dance", "hyperpop", "idm", "techno"],
+    metal:      ["trad", "thrash", "nu", "prog", "symphonic", "metalcore"],
+    indie:      ["surf", "shoegaze", "postpunk", "midwestemo", "chamber", "early", "bedroom", "folk", "rock"]
+  };
+  
+  const artists = {
+    pop:        ["charli xcx", "lorde", "lady gaga", "ariana grande", "sophie","lana del rey","britney spears"],
+    rock:       ["radiohead", "led zeppelin", "the cure", "the strokes","sonic youth","paramore", "my bloody valentine", "fontaines dc","david bowie","talking heads"],
+    rnb:        ["frank ocean", "solange", "sza", "erykah badu", "d'angelo", "jhene aiko","ms.lauryn hill"],
+    hiphop:     ["kendrick lamar", "tyler the creator", "dr dre", "mf doom","2pac", "kanye west","nicki minaj"],
+    electronic: ["aphex twin", "lcd soundsystem","four tet", "burial", "arca","bjork","ag cook","daft punk"],
+    metal:      ["black sabbath", "metallica","iron maiden","system of a down","sleep token","deftones","incubus"],
+    indie:      ["car seat headrest","tame impala","phoebe bridgers", "clairo", "fka twigs","japanese breakfast", "the smiths", "portishead"]
+  };
+
+  const recommendations = {
+    // subgenre picks
+    "pop-dance":          "Charli xcx - BRAT",
+    "pop-synth":          "Depeche Mode - Violator",
+    "pop-hyperpop":       "SOPHIE - OIL OF EVERY PEARL'S UN-INSIDES",
+    "pop-artpop":         "Kate Bush - Hounds of Love",
+    "pop-dream":          "Cocteau Twins - Heaven or Las Vegas",
+    "pop-indie":          "Sweet Trip - You Will Never Know Why",
+    "pop-britpop":        "Pulp - Different Class",
+    "pop-electropop":     "Chappell Roan - The Rise and Fall of a Midwest Princess",
+    "rock-punk":          "Paramore - Brand New Eyes",
+    "rock-alt":           "Daydream Nation - Sonic Youth",
+    "rock-prog":          "King Crimson - In the Court of the Crimson King",
+    "rock-grunge":        "Nirvana - In Utero",
+    "rock-shoegaze":      "My Bloody Valentine - Loveless",
+    "rock-riotgrrrl":     "Veruca Salt - American Thighs",
+    "rock-glam":          "Def Leppard - Hysteria",
+    "rock-emo":           "My Chemical Romance - Three Cheers for Sweet Revenge",
+    "rock-uk":            "Wish You Were Here - Pink Floyd",
+    "rock-classic":       "Led Zeppelin - Led Zeppelin IV",
+    "rnb-soul":           "Marvin Gaye - What's Going On",
+    "rnb-funk":           "Stevie Wonder - Songs in the Key of Life",
+    "rnb-contemporary":   "SZA - SOS",
+    "rnb-neosoul":        "D'Angelo - Voodoo",
+    "rnb-alt":            "Frank Ocean - channel ORANGE",
+    "rnb-indie":          "Solange - A Seat at the Table",
+    "rnb-jazz":           "Sade - Diamond Life",
+    "hiphop-trap":        "Bladee - Cold Visions",
+    "hiphop-pop":         "Nicki Minaj - The Pinkprint",
+    "hiphop-emo":         "Lil Uzi Vert - Luv Is Rage 2",
+    "hiphop-alt":         "MF Doom - Operation: Doomsday",
+    "hiphop-oldschool":   "Nas - Illmatic",
+    "hiphop-boombap":     "Wu-Tang Clan - Enter the Wu-Tang",
+    "hiphop-latin":       "Bad Bunny - DeBÍ TiRAR MáS FOToS",
+    "hiphop-gfunk":       "Dr. Dre - The Chronic",
+    "electronic-house":   "Daft Punk - Discovery",
+    "electronic-electronica": "Björk - Debut",
+    "electronic-ambient": "Aphex Twin - Selected Ambient Works Vol. II",
+    "electronic-dubstep": "Burial - Untrue",
+    "electronic-dance":   "LCD Soundsystem - This Is Happening",
+    "electronic-hyperpop": "underscores - Fishmonger",
+    "electronic-idm":     "Four Tet - Rounds",
+    "electronic-techno":  "Underworld - Dubnobasswithmyheadman",
+    "metal-trad":         "Black Sabbath - Paranoid",
+    "metal-thrash":       "Metallica - ...And Justice for All",
+    "metal-nu":           "Design19 - Trigger",
+    "metal-prog":         "Sleep Token - Take Me Back To Eden",
+    "metal-symphonic":    "Rhapsody - Symphony of Enchanted Lands",
+    "metal-metalcore":    "Pierce The Veil - Selfish Machines",
+    "indie-surf":         "Boyscott - Goose Bumps",
+   "indie-shoegaze":      "Slowdive - Souvlaki",
+   "indie-postpunk":      "Fontaines D.C. - Romance",
+   "indie-midwestemo":    "American Football - LP1",
+   "indie-chamber":       "Sufjan Stevens - Illinois",
+   "indie-early":         "The Smiths - The Queen Is Dead",
+   "indie-bedroom":       "Nourished by Time - The Passionate Ones",
+   "indie-folk":          "Elliott Smith - Either / Or",
+   "indie-rock":          "The Strokes - Is This It",
+ 
+
+     // artist picks
+  "pop-charli xcx":           "Caroline Polachek - Desire, I Want to Turn Into You",
+  "pop-lorde":                "Fiona Apple - The Idler Wheel",
+  "pop-lady gaga":            "Chappell Roan - The Rise and Fall of a Midwest Princess",
+  "pop-ariana grande":        "Tate Mcrae - SO CLOSE TO WHAT??? (deluxe)",
+  "pop-sophie":               "A.G. Cook - Soft Rock",
+  "pop-lana del rey":         "Ethel Cain - Preacher's Daughter",
+  "pop-britney spears":       "Addison Rae - Addison",
+  "rock-radiohead":           "Sigur Rós - Ágætis byrjun",
+  "rock-led zeppelin":        "Greta Van Fleet - From The Fires",
+  "rock-the cure":            "Siouxsie and the Banshees - Juju",
+  "rock-the strokes":         "Interpol - Turn On The Bright Lights",
+  "rock-sonic youth":         "PJ Harvey - Stories From The City, Stories From The Sea",
+  "rock-paramore":            "Title Fight - Floral Green",
+  "rock-my bloody valentine": "Have A Nice Life - Deathconsciousness",
+  "rock-fontaines dc":        "Inhaler - It Won't Always Be Like This",
+  "rock-david bowie":         "Talking Heads - Remain in Light",
+  "rock-talking heads":       "New Order - Substance",
+  "rnb-frank ocean":          "Ctrl - SZA",
+  "rnb-solange":              "Blood Orange - Coastal Grooves",
+  "rnb-sza":                  "Kali Uchis - ORQUÍDEAS",
+  "rnb-erykah badu":          "Ms. Lauryn Hill - The Miseducation of Lauryn Hill",
+  "rnb-d'angelo":             "Donny Hathaway - Someday We'll All Be Free",
+  "rnb-jhene aiko":           "Bryson Tiller - T R A P S O U L",
+  "rnb-ms.lauryn hill":       "Mary J. Blige - What's The 411?",
+  "hiphop-kendrick lamar":    "A Tribe Called Quest - The Low End Theory",
+  "hiphop-tyler the creator": "Frank Ocean - Blonde",
+  "hiphop-dr dre":            "2Pac - Greatest Hits",
+  "hiphop-mf doom":           "Tyler, The Creator - IGOR",
+  "hiphop-2pac":              "The Notorious B.I.G. - Life After Death",
+  "hiphop-kanye west":        "Childish Gambino - Because the Internet",
+  "hiphop-nicki minaj":       "Doechii - Alligator Bites Never Heal",
+  "electronic-aphex twin":    "Squarepusher - Go Plastic",
+  "electronic-lcd soundsystem": "Car Seat Headrest - Twin Fantasy",
+  "electronic-four tet":      "Jai Paul - Bait Ones",
+  "electronic-burial":        "Four Tet - Beautiful Rewind",
+  "electronic-arca":          "FKA twigs - EUSEXUA",
+  "electronic-bjork":         "ROSALÍA - El Mal Querer",
+  "electronic-ag cook":       "SOPHIE - OIL OF EVERY PEARL'S UN-INSIDES",
+  "electronic-daft punk":     "The New Abnormal - The Strokes",
+  "metal-black sabbath":      "Deep Purple - Machine Head",
+  "metal-metallica":          "Rammstein - Mutter",
+  "metal-iron maiden":        "Dio - Holy Diver",
+  "metal-system of a down":   "Metallica - ...And Justice for All",
+  "metal-sleep token":        "Dayseeker - Sleeptalk",
+  "metal-deftones":           "Superheaven - Jar",
+  "metal-incubus":            "Stone Temple Pilots - Core",
+  "indie-car seat headrest":  "Slaughter Beach, Dog - Birdie",
+  "indie-tame impala":        "Glass Animals - ZABA",
+  "indie-phoebe bridgers":    "Lizzy McAlpine - Older (and Wiser)",
+  "indie-clairo":             "The Marias - Submaríne",
+  "indie-fka twigs":          "Oklou - choke enough",
+  "indie-japanese breakfast": "Lucy Dacus - Historian",
+  "indie-the smiths":         "The 1975 - Being Funny In A Foreign Language",
+  "indie-portishead":         "Massive Attack - Mezzanine",
+
+};
+
+let artistGenrePick;
+
+let genreOptions = ["pop","rock","rnb","hiphop","electronic","metal","indie"];
+
+
+
+console.log("wavelength");
+console.log("~~~~~~~~~~~~~~~~~~~~~~~~");
+console.log("welcome to your personal taste recognition software-");
+console.log("getting on your wavelength one album at a time.");
+console.log("");
+console.log("");
+console.log("");
+console.log("help us get to know your taste by picking a method of recommendation generation : ");
+console.log("by subgenre   //   by artist");
+console.log("");
+console.log("");
+
+
+artistGenrePick = prompt("which would you like? artist/subgenre");
+
+
+
+
+function albumRec(recTypeChoice, genreList, subgenreList, artistList, recs) {
+let genrePickOne;
+
+    if (recTypeChoice == "subgenre") {
+        console.log("pick a genre :");
+        console.log("");
+    
+
+        for (let i = 0; i < genreList.length; i++) {
+          console.log(genreList[i]);
+        }
+        
+
+
+        genrePickOne = prompt("which genre would you like?");
+        console.log("");
+        console.log("got it! you chose: " + genrePickOne + ".");
+        console.log("");
+        console.log("");
+        genrePickOne = genrePickOne.toLowerCase();
+        
+            console.log("now, choose a subgenre : ")
+            console.log("");
+        
+            let chosenSubgenres = subgenreList[genrePickOne]; 
+            for (let i = 0; i < chosenSubgenres.length; i++) {
+                console.log(chosenSubgenres[i]);
+            }
+            console.log("");
+            console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+           
+
+
+            let subgenrePick = prompt("which subgenre would you like?");
+            console.log("you chose : " + subgenrePick);
+            subgenrePick = subgenrePick.toLowerCase();
+
+             let recPick = recs[genrePickOne + "-" + subgenrePick];
+
+             if (recPick == undefined || recPick == "") {
+                console.log("sorry! no recommendation found yet.");
+            } else {
+                console.log("your wavelength recommendation:");
+                console.log(recPick);
+            }
+            
+
+        
+
+    }
+    else if (recTypeChoice == "artist") {
+        console.log("pick a genre :");
+        console.log("");
+    
+
+        for (let i = 0; i < genreList.length; i++) {
+          console.log(genreList[i]);
+        }
+        
+        genrePickOne = prompt("which genre would you like?");
+        console.log("");
+        console.log("got it! you chose: " + genrePickOne + ".");
+        console.log("");
+        console.log("");
+        genrePickOne = genrePickOne.toLowerCase();
+
+        console.log("now, choose an artist : ")
+            console.log("");
+        
+            let chosenArtist = artistList[genrePickOne]; 
+
+            for (let i = 0; i < chosenArtist.length; i++) {
+                console.log(chosenArtist[i]);
+            }
+            console.log("");
+            console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+            let artistPick = prompt("which artist would you like?")
+            console.log("you chose : " + artistPick);
+            artistPick = artistPick.toLowerCase();
+
+            let recPick = recs[genrePickOne + "-" + artistPick];
+            if (recPick == undefined || recPick == "") {
+                console.log("sorry! no recommendation found yet.");
+            } else {
+                console.log("your wavelength recommendation:");
+                console.log(recPick);
+            }
+    
+}
+else {
+    console.log("sorry, that didn't compute!");
+}
+}
+
+albumRec(artistGenrePick, genreOptions, subgenres, artists, recommendations);
